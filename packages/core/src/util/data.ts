@@ -16,7 +16,7 @@ export async function getMoonlightDir() {
     appData = electron.ipcRenderer.sendSync(constants.ipcGetAppData);
   }
 
-  const dir = moonlightNodeSandboxed.fs.join(appData, "moonlight-mod");
+  const dir = process.env.MOONLIGHT_CONFIG_DIR ?? moonlightNodeSandboxed.fs.join(appData, "moonlight-mod");
   if (!(await moonlightNodeSandboxed.fs.exists(dir))) await moonlightNodeSandboxed.fs.mkdir(dir);
 
   return dir;
